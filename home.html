@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RODIN – Bookmarks</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          serif: ['Playfair Display', 'serif'],
+        }
+      }
+    }
+  }
+</script>
+</head>
+
+<body class="bg-[#F9F5F6] font-sans">
+
+<!-- NAVBAR -->
+<nav class="bg-[#853953] text-white shadow-lg sticky top-0 z-50">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="#" class="flex items-center gap-2">
+      <span class="text-2xl">🌷</span>
+      <span class="text-2xl font-bold font-serif">RODIN</span>
+    </a>
+    <ul class="hidden md:flex gap-8 font-medium items-center">
+      <li><a href="#" class="hover:text-white/80 transition">Home</a></li>
+      <li><a href="product.html" class="hover:text-white/80 transition">Products</a></li>
+      <li><a href="contact.html" class="hover:text-white/80 transition">Contact</a></li>
+      <li><a href="login.html" class="bg-white text-[#853953] font-semibold px-5 py-2 rounded-full hover:bg-[#f0e8eb] transition text-sm">Log In</a></li>
+    </ul>
+    <div class="hidden md:flex items-center ml-4">
+      <input type="search" class="w-40 rounded-l-full bg-white/20 px-4 py-2 placeholder-white/60 text-white outline-none focus:bg-white/30 text-sm" placeholder="Search..."/>
+      <button class="bg-[#6A2E43] px-4 py-2 rounded-r-full hover:bg-[#5a2438] transition">🔍</button>
+    </div>
+    <button id="menuBtn" class="md:hidden text-white text-2xl">☰</button>
+  </div>
+  <div id="mobileMenu" class="md:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 bg-[#6A2E43]">
+    <div class="px-6 py-4 space-y-3">
+      <a href="#" class="block py-2 border-b border-white/10">Home</a>
+      <a href="product.html" class="block py-2 border-b border-white/10">Products</a>
+      <a href="contact.html" class="block py-2 border-b border-white/10">Contact</a>
+      <a href="login.html" class="block py-2">Log In</a>
+      <div class="flex mt-3 pt-3 border-t border-white/10">
+        <input type="search" class="w-full rounded-l-full bg-white/20 px-4 py-2 placeholder-white/60 text-white outline-none text-sm" placeholder="Search..."/>
+        <button class="bg-[#853953] px-4 py-2 rounded-r-full">🔍</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="bg-[#fdf6f8] py-20 px-6">
+  <div class="container mx-auto max-w-6xl flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1 text-center md:text-left">
+      <span class="inline-block px-4 py-1 rounded-full text-sm font-medium mb-4 bg-[#853953]/10 text-[#853953] border border-[#853953]/20">✨ Handcrafted Bookmarks</span>
+      <h1 class="font-serif text-5xl md:text-6xl font-bold text-[#2C2C2C] leading-tight mb-6">
+        Mark Your<br/>
+        <span class="text-[#853953] italic">Story</span> with Love
+      </h1>
+      <p class="text-gray-500 text-lg leading-relaxed mb-8 max-w-md">
+        Beautiful, handcrafted bookmarks that make every reading moment special.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+        <a href="product.html" class="bg-[#853953] hover:bg-[#6A2E43] text-white px-8 py-3 rounded-full font-semibold inline-block text-center transition">Shop Now →</a>
+        <a href="#about" class="border border-[#853953] text-[#853953] px-8 py-3 rounded-full font-semibold hover:bg-[#853953] hover:text-white transition inline-block text-center">Learn More</a>
+      </div>
+    </div>
+    <!-- Carousel -->
+    <div class="flex-1 relative rounded-3xl overflow-hidden shadow-2xl bg-white" style="aspect-ratio:4/3">
+      <div id="slide0" class="w-full h-full"><img src="Capture (1).png" class="w-full h-full object-cover" alt=""/></div>
+      <div id="slide1" class="w-full h-full hidden"><img src="2 (1).png" class="w-full h-full object-cover" alt=""/></div>
+      <div id="slide2" class="w-full h-full hidden"><img src="3 (1).png" class="w-full h-full object-cover" alt=""/></div>
+      <div id="slide3" class="w-full h-full hidden"><img src="44e (1).png" class="w-full h-full object-cover" alt=""/></div>
+      <button onclick="changeSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-[#853953] rounded-full w-10 h-10 flex items-center justify-center shadow transition text-lg">‹</button>
+      <button onclick="changeSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-[#853953] rounded-full w-10 h-10 flex items-center justify-center shadow transition text-lg">›</button>
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+        <button onclick="goToSlide(0)" id="dot0" class="w-2.5 h-2.5 rounded-full bg-[#853953] transition"></button>
+        <button onclick="goToSlide(1)" id="dot1" class="w-2.5 h-2.5 rounded-full bg-white/60 transition"></button>
+        <button onclick="goToSlide(2)" id="dot2" class="w-2.5 h-2.5 rounded-full bg-white/60 transition"></button>
+        <button onclick="goToSlide(3)" id="dot3" class="w-2.5 h-2.5 rounded-full bg-white/60 transition"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="bg-[#853953] py-8 text-white">
+  <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div><p class="text-3xl font-bold font-serif">200+</p><p class="text-white/70 text-sm mt-1">Designs</p></div>
+    <div><p class="text-3xl font-bold font-serif">5K+</p><p class="text-white/70 text-sm mt-1">Happy Readers</p></div>
+    <div><p class="text-3xl font-bold font-serif">100%</p><p class="text-white/70 text-sm mt-1">Handcrafted</p></div>
+    <div><p class="text-3xl font-bold font-serif">4.9★</p><p class="text-white/70 text-sm mt-1">Rating</p></div>
+  </div>
+</section>
+
+
+<!-- WHY US -->
+<section class="bg-white mt-20 py-20 px-6" id="about">
+  <div class="container mx-auto max-w-5xl">
+    <div class="text-center mb-14">
+      <span class="inline-block px-4 py-1 rounded-full text-sm font-medium mb-3 bg-[#853953]/10 text-[#853953] border border-[#853953]/20">Why Choose Us</span>
+      <h2 class="font-serif text-4xl font-bold text-[#2C2C2C]">Made with Love 🌷</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center p-6">
+        <div class="w-16 h-16 bg-[#f9f0f3] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">🎨</div>
+        <h3 class="font-bold text-lg text-[#2C2C2C] mb-3">Unique Designs</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Every bookmark is a work of art, carefully designed to complement your reading experience.</p>
+      </div>
+      <div class="text-center p-6">
+        <div class="w-16 h-16 bg-[#f9f0f3] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">✨</div>
+        <h3 class="font-bold text-lg text-[#2C2C2C] mb-3">Premium Quality</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Printed on high-quality card stock that's built to last through every reading adventure.</p>
+      </div>
+      <div class="text-center p-6">
+        <div class="w-16 h-16 bg-[#f9f0f3] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">📦</div>
+        <h3 class="font-bold text-lg text-[#2C2C2C] mb-3">Fast Shipping</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We ship across Saudi Arabia with care and love so your bookmarks arrive safe and beautiful.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<section class="bg-[#853953] py-20 px-6">
+  <div class="container mx-auto text-center">
+    <p class="font-serif text-3xl md:text-4xl text-white italic font-light leading-relaxed max-w-2xl mx-auto">
+      "Reading is dreaming with your eyes wide open"
+    </p>
+    <div class="mt-8">
+      <a href="product.html" class="bg-white text-[#853953] font-semibold px-10 py-3 rounded-full hover:bg-[#f0e8eb] transition inline-block">Find Your Bookmark</a>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-[#2C2C2C] text-white pt-12 pb-6">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">🌷</span>
+          <span class="font-serif text-xl font-bold text-white">RODIN</span>
+        </div>
+        <p class="text-white/50 text-sm leading-relaxed">Handcrafted bookmarks made with love, designed to make every reading moment special.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-white">Quick Links</h4>
+        <ul class="space-y-2 text-white/50 text-sm">
+          <li><a href="#" class="hover:text-white transition">Home</a></li>
+          <li><a href="product.html" class="hover:text-white transition">Products</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+          <li><a href="login.html" class="hover:text-white transition">Log In</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-white">Follow Us</h4>
+        <div class="flex gap-4">
+          <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#853953] transition text-sm">IG</a>
+          <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#853953] transition text-sm">TW</a>
+          <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#853953] transition text-sm">SC</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-white/30 text-sm mt-6">© 2026 RODIN 🌷 — All rights reserved</p>
+  </div>
+</footer>
+
+<!-- JS -->
+<script>
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("max-h-0");
+    menu.classList.toggle("max-h-96");
+    btn.textContent = btn.textContent === "☰" ? "✖" : "☰";
+  });
+
+  let current = 0;
+  const total = 4;
+
+  function updateCarousel() {
+    for (let i = 0; i < total; i++) {
+      document.getElementById('slide' + i).classList.add('hidden');
+      document.getElementById('dot' + i).classList.replace('bg-[#853953]', 'bg-white/60');
+    }
+    document.getElementById('slide' + current).classList.remove('hidden');
+    document.getElementById('dot' + current).classList.replace('bg-white/60', 'bg-[#853953]');
+  }
+
+  function changeSlide(dir) { current = (current + dir + total) % total; updateCarousel(); }
+  function goToSlide(n) { current = n; updateCarousel(); }
+  setInterval(() => changeSlide(1), 4000);
+</script>
+
+</body>
+</html>

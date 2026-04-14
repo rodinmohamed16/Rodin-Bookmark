@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tailwind Assignment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tw-elements/dist/css/tw-elements.min.css"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/tw-elements/dist/js/tw-elements.umd.min.js"></script>
+
+</head>
+<body>
+  
+        <!-- ================= NAVBAR ================= -->
+        <nav class="bg-[#853953] text-white p-4 shadow-md">
+          <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">My Website</h1>
+
+            <ul class="flex gap-6 font-medium items-center">
+              <li><a href="home.html" class="hover:text-[#F3F4F4] transition">Home</a></li>
+              <li><a href="product.html" class="hover:text-[#F3F4F4] transition">Product</a></li>
+              <li><a href="contact.html" class="hover:text-[#F3F4F4] transition">Contact</a></li>
+              <li><a href="#" class="hover:text-[#F3F4F4] transition">Log In</a></li>
+
+              <!-- Search -->
+              <div class="relative flex items-center">
+                <input
+                  type="search"
+                  class="peer block w-full rounded-l-md bg-white/20 px-3 py-2 placeholder-white/70 text-white outline-none focus:bg-white/30 transition"
+                  placeholder="Search"
+                />
+
+                <button
+                  class="bg-[#6A2E43] px-4 py-2 rounded-r-md text-white hover:bg-[#7A3A50] transition"
+                  type="button"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                    class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                  </svg>
+                </button>
+              </div>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="pt-10"></div>
+
+</body>
