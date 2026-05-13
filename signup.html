@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RODIN – Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            serif: ["Playfair Display", "serif"],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#F9F5F6] font-sans min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="bg-[#853953] text-white shadow-lg">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="home.html" class="flex items-center gap-2">
+      <span class="text-2xl">🌷</span>
+      <span class="text-2xl font-bold font-serif">RODIN</span>
+    </a>
+    <ul class="hidden md:flex gap-8 font-medium items-center">
+      <li><a href="home.html" class="hover:text-white/80 transition">Home</a></li>
+      <li><a href="product.html" class="hover:text-white/80 transition">Products</a></li>
+      <li><a href="contact.html" class="hover:text-white/80 transition">Contact</a></li>
+      <li>
+        <a href="login.html" class="bg-white text-[#853953] px-5 py-2 rounded-full font-semibold text-sm hover:bg-[#f0e8eb] transition">
+          Log In
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Main -->
+<main class="flex-1 flex items-center justify-center px-6 py-16">
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
+
+      <div class="text-center mb-8">
+        <span class="text-4xl">🌷</span>
+        <h1 class="font-serif text-3xl font-bold text-[#2C2C2C] mt-2">Create Account</h1>
+        <p class="text-gray-500 text-sm mt-2">Join the RODIN family today</p>
+      </div>
+
+      <form id="signUpForm" class="space-y-4">
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+            <input id="fname" type="text" placeholder="Sara"
+              class="w-full border border-gray-200 p-3.5 rounded-xl outline-none focus:ring-2 focus:ring-[#853953] text-sm"/>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+            <input id="lname" type="text" placeholder="Ahmed"
+              class="w-full border border-gray-200 p-3.5 rounded-xl outline-none focus:ring-2 focus:ring-[#853953] text-sm"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+          <input id="email" type="email" placeholder="sara@example.com"
+            class="w-full border border-gray-200 p-3.5 rounded-xl outline-none focus:ring-2 focus:ring-[#853953] text-sm"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+          <input id="phone" type="text" placeholder="+966 5X XXX XXXX"
+            class="w-full border border-gray-200 p-3.5 rounded-xl outline-none focus:ring-2 focus:ring-[#853953] text-sm"/>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+          <div class="relative">
+            <input id="pass" type="password" placeholder="At least 6 characters"
+              class="w-full border border-gray-200 p-3.5 rounded-xl pr-12 outline-none focus:ring-2 focus:ring-[#853953] text-sm"/>
+            <button type="button" onclick="togglePass('pass')"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#853953] transition">👁</button>
+          </div>
+          <div class="mt-2 flex gap-1">
+            <div id="s1" class="h-1 flex-1 rounded-full bg-gray-200 transition"></div>
+            <div id="s2" class="h-1 flex-1 rounded-full bg-gray-200 transition"></div>
+            <div id="s3" class="h-1 flex-1 rounded-full bg-gray-200 transition"></div>
+          </div>
+          <p id="strengthText" class="text-xs mt-1 text-gray-400"></p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+          <div class="relative">
+            <input id="confirm" type="password" placeholder="Repeat password"
+              class="w-full border border-gray-200 p-3.5 rounded-xl pr-12 outline-none focus:ring-2 focus:ring-[#853953] text-sm"/>
+            <button type="button" onclick="togglePass('confirm')"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#853953] transition">👁</button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+          <input id="terms" type="checkbox" class="accent-[#853953]"/>
+          I agree to Terms & Conditions
+        </label>
+
+        <button type="submit"
+          class="w-full bg-[#853953] text-white py-3.5 rounded-xl font-semibold hover:bg-[#6A2E43] transition duration-300">
+          Create Account
+        </button>
+
+        <div id="errorMsg" class="hidden bg-red-50 border border-red-200 text-red-600 text-sm p-3 rounded-xl text-center"></div>
+
+        <div id="successMsg" class="hidden bg-green-50 border border-green-200 text-green-700 text-sm p-3 rounded-xl text-center">
+          ✅ Account created successfully! Redirecting...
+        </div>
+
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-5">
+        Already have an account?
+        <a href="login.html" class="text-[#853953] font-semibold hover:underline">Log In</a>
+      </p>
+
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#2C2C2C] text-white py-4 text-center text-white/30 text-sm">
+  © 2026 RODIN 🌷
+</footer>
+
+<script>
+  function togglePass(id) {
+    let input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+  }
+
+  document.getElementById("pass").addEventListener("input", function () {
+    let value = this.value;
+    let s1 = document.getElementById("s1");
+    let s2 = document.getElementById("s2");
+    let s3 = document.getElementById("s3");
+    let text = document.getElementById("strengthText");
+
+    s1.className = "h-1 flex-1 rounded-full bg-gray-200 transition";
+    s2.className = "h-1 flex-1 rounded-full bg-gray-200 transition";
+    s3.className = "h-1 flex-1 rounded-full bg-gray-200 transition";
+
+    if (value.length === 0) {
+      text.innerHTML = "";
+    } else if (value.length < 6) {
+      s1.classList.add("bg-red-400");
+      text.innerHTML = "Weak";
+      text.className = "text-xs mt-1 text-red-400";
+    } else if (value.length < 10) {
+      s1.classList.add("bg-yellow-400");
+      s2.classList.add("bg-yellow-400");
+      text.innerHTML = "Medium";
+      text.className = "text-xs mt-1 text-yellow-500";
+    } else {
+      s1.classList.add("bg-green-400");
+      s2.classList.add("bg-green-400");
+      s3.classList.add("bg-green-400");
+      text.innerHTML = "Strong";
+      text.className = "text-xs mt-1 text-green-500";
+    }
+  });
+
+  document.getElementById("signUpForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let fname   = document.getElementById("fname").value.trim();
+    let lname   = document.getElementById("lname").value.trim();
+    let email   = document.getElementById("email").value.trim();
+    let phone   = document.getElementById("phone").value.trim();
+    let pass    = document.getElementById("pass").value;
+    let confirm = document.getElementById("confirm").value;
+    let terms   = document.getElementById("terms").checked;
+
+    let error   = document.getElementById("errorMsg");
+    let success = document.getElementById("successMsg");
+
+    error.classList.add("hidden");
+    success.classList.add("hidden");
+
+    if (fname === "" || lname === "" || email === "" || phone === "" || pass === "" || confirm === "") {
+      error.innerHTML = "❌ Please fill all fields.";
+      error.classList.remove("hidden"); return;
+    }
+    if (pass.length < 6) {
+      error.innerHTML = "❌ Password must be at least 6 characters.";
+      error.classList.remove("hidden"); return;
+    }
+    if (pass !== confirm) {
+      error.innerHTML = "❌ Passwords do not match.";
+      error.classList.remove("hidden"); return;
+    }
+    if (!terms) {
+      error.innerHTML = "❌ Please accept the Terms & Conditions.";
+      error.classList.remove("hidden"); return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("rodinUsers")) || [];
+
+    let found = users.find(function (user) {
+      return user.email === email;
+    });
+
+    if (found) {
+      error.innerHTML = "❌ This email is already registered.";
+      error.classList.remove("hidden"); return;
+    }
+
+    users.push({ firstName: fname, lastName: lname, email: email, phone: phone, password: pass });
+    localStorage.setItem("rodinUsers", JSON.stringify(users));
+
+    success.classList.remove("hidden");
+    setTimeout(function () {
+      window.location.replace("login.html");
+    }, 1500);
+  });
+</script>
+
+</body>
+</html>
